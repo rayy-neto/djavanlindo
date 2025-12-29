@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 Mês</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --azul-escuro: #0d47a1;
+            --azul-medio: #1976d2;
+            --azul-claro: #e3f2fd;
+            --azul-suave: #bbdefb;
+            --rosa-destaque: #ff4081;
+            --branco: #ffffff;
+            --preto: #212121;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--azul-claro) 0%, var(--azul-suave) 100%);
+            color: var(--preto);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+        
+        .container-main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .header-section {
+            background-color: var(--branco);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(13, 71, 161, 0.15);
+            margin-bottom: 40px;
+            text-align: center;
+            border: 2px solid var(--azul-suave);
+        }
+        
+        .main-title {
+            color: var(--azul-escuro);
+            font-weight: 700;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: var(--azul-medio);
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+        }
+        
+        .heart-divider {
+            color: var(--rosa-destaque);
+            font-size: 2.5rem;
+            margin: 20px 0;
+        }
+        
+        .photo-container {
+            background-color: var(--branco);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(13, 71, 161, 0.15);
+            margin-bottom: 40px;
+            text-align: center;
+            border: 2px solid var(--azul-suave);
+        }
+        
+        .photo-frame {
+            border: 10px solid var(--azul-suave);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .photo-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .photo-img:hover {
+            transform: scale(1.02);
+        }
+        
+        .btn-photo-change {
+            background: linear-gradient(to right, var(--azul-medio), var(--azul-escuro));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(25, 118, 210, 0.3);
+        }
+        
+        .btn-photo-change:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(25, 118, 210, 0.4);
+        }
+        
+        .lyrics-container {
+            background-color: var(--branco);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(13, 71, 161, 0.15);
+            margin-bottom: 30px;
+            border: 2px solid var(--azul-suave);
+        }
+        
+        .lyrics-title {
+            color: var(--azul-escuro);
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--azul-suave);
+            padding-bottom: 15px;
+        }
+        
+        .lyrics-content {
+            font-style: italic;
+            line-height: 1.8;
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--preto);
+        }
+        
+        .lyrics-highlight {
+            color: var(--azul-escuro);
+            font-weight: 600;
+        }
+        
+        .icon-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .icon-item {
+            display: inline-block;
+            margin: 0 20px;
+            color: var(--azul-escuro);
+            font-size: 1.2rem;
+        }
+        
+        .icon-item i {
+            display: block;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--azul-medio);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--azul-medio);
+            font-size: 1rem;
+            padding: 20px;
+        }
+        
+        .counter {
+            background-color: var(--azul-escuro);
+            color: white;
+            border-radius: 50px;
+            padding: 10px 25px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(13, 71, 161, 0.3);
+        }
+        
+        .date-text {
+            font-size: 1.1rem;
+            color: var(--azul-medio);
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.2rem;
+            }
+            
+            .photo-img {
+                height: 300px;
+            }
+            
+            .icon-item {
+                margin: 0 10px;
+                font-size: 1rem;
+            }
+            
+            .icon-item i {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-main">
+        <!-- Cabeçalho -->
+        <div class="header-section">
+            <h1 class="main-title">Feliz 1 Mês de Namoro! <i class="bi bi-heart-fill" style="color: #40c9ff;"></i></h1>
+            <p class="subtitle">Espero que você goste dessa besteirinha, mas eu gosto muito mais de você</p>
+            
+            <div class="counter">
+                <i class="bi bi-calendar-heart"></i> 30 dias com o gatinho
+            </div>
+            
+            <div class="heart-divider">
+                <i class="bi bi-arrow-through-heart"></i>
+            </div>
+            
+            <div class="date-text">
+                <i class="bi bi-balloon"></i> "Amor a primeira vista não existe, ele leva tempo e precisa de trabalho"
+            </div>
+            
+            <!-- Ícones decorativos -->
+            <div class="icon-section">
+                <div class="icon-item">
+                    <i class="bi bi-wind"></i>
+                    <span></span>
+                </div>
+                <div class="icon-item">
+                    <i class="bi bi-brightness-high"></i>
+                    <span></span>
+                </div>
+                <div class="icon-item">
+                    <i class="bi bi-flower1"></i>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção de Fotos -->
+        <div class="photo-container">
+            <h3 class="mb-4" style="color: var(--azul-escuro);">
+                <i class="bi bi-images"></i> Besteirinhas
+            </h3>
+            
+            <div class="photo-frame">
+                <!-- Substitua pelo caminho da sua primeira foto -->
+                <img id="foto" src="https://preview.redd.it/hot-take-i-like-gary-marshall-more-than-bubbline-v0-l29aabm15nob1.jpg?auto=webp&s=597f74848b7215750e6f90dffb091a64abcc28ec" 
+                     alt="Foto" class="photo-img">
+            </div>
+            
+            <p class="mb-4" style="color: var(--azul-medio);">
+                <i class="bi bi-chat-heart"></i> Você é meu amante amado(sem a parte de ir embora)
+            </p>
+            
+            <button id="changePhotoBtn" class="btn btn-photo-change">
+                <i class="bi bi-arrow-repeat"></i> Me clica
+            </button> 
+        </div>
+        
+        <!-- Letra da Música -->
+        <div class="lyrics-container">
+            <h3 class="lyrics-title">
+                <i class="bi bi-music-note-beamed"></i> Oceano - Djavan
+            </h3>
+            
+            <div class="lyrics-content">
+                <p>
+                    <span class="lyrics-highlight">Amar é um deserto e seus temores</span><br>
+                            Vida que vai na sela dessas dores <br>
+                            Não sabe voltar, me dá teu calor <br>
+                            Vem me fazer feliz, porque eu te amo <br>
+                            Você deságua em mim, e eu, oceano <br>
+                            E esqueço que amar é quase uma dor <br>
+                            Só sei viver se for por você <br>
+                                                
+                    
+                </p>
+            </div>
+            
+            <div class="icon-section mt-4">
+                <div class="icon-item">
+                    <i class="bi bi-vinyl"></i>
+                    <span>Sua música</span>
+                </div>
+                <div class="icon-item">
+                    <i class="bi bi-suit-heart"></i>
+                    <span>Nosso amor</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Rodapé -->
+        <div class="footer">
+            <p>
+             Eu te amo com todo volume do oceano que habita em mim
+                
+            </p>
+            <p class="mt-2">
+                Que venham as surpresas, os atrasos, os abismos, desencontros e desafios!
+            </p>
+            <div class="mt-3" style="color: var(--azul-escuro);">
+                <i class="bi bi-tsunami"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Array com as fotos pré-escolhidas 
+        const fotos = [
+            '1.jpeg',
+            '2.jpeg',
+            '3.jpeg',
+            '4.jpeg',
+            '5.jpeg',
+            '6.jpeg',
+            '7.jpeg',
+        ];
+        
+        let fotoAtual = 0;
+
+        document.getElementById('changePhotoBtn').addEventListener('click', function() {
+            fotoAtual = (fotoAtual + 1) % fotos.length;
+            document.getElementById('foto').src = fotos[fotoAtual];
+            
+            // Efeito visual de transição
+            const imgElement = document.getElementById('foto');
+            imgElement.style.opacity = 0.7;
+            setTimeout(() => {
+                imgElement.style.opacity = 1;
+            }, 300);
+        });
+        
+        // Adicionar data atual
+        const dataAtual = new Date();
+        const opcoesData = { day: 'numeric', month: 'long', year: 'numeric' };
+        const dataFormatada = dataAtual.toLocaleDateString('pt-BR', opcoesData);
+        
+        // Adicionar a data ao rodapé
+        const footer = document.querySelector('.footer');
+        const dataElement = document.createElement('p');
+        dataElement.className = 'date-text mt-3';
+        dataElement.innerHTML = `<i class="bi bi-calendar-check"></i> ${dataFormatada}`;
+        footer.insertBefore(dataElement, footer.firstChild);
+    </script>
+</body>
+</html>
